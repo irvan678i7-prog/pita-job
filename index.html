@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Pita Job</title>
+<meta name="claude:search" content="Aplikasi pencatat kerja sama affiliate berbahasa Indonesia bertema piknik stroberi. Catat brand, status, deadline, fee, komisi, dan barter, lihat kalender deadline, buat pesan tagihan, dan isi toples selai sampai target bulanan. Ada maskot stroberi berpita. Tersedia dalam bahasa Indonesia, Inggris, dan Mandarin. Job tracker, affiliate tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffd0dc">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pita Job">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<style>
+@font-face{font-family:Grand;src:url(./grandstander.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:NunitoS;src:url(./nunito.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{color-scheme:light;--bg:#fff0f3;--milk:#ffd0dc;--hot:#f0517d;--main:#c91f52;--ink:#4a1027;--soft:#85475c;--line:#f7bccb;--check:rgba(240,81,125,.3);--butter:#ffe48f;--leaf:#bfe6b0;--sky:#cfe0ff;--lilac:#e2d6ff}
+[data-tema=blueberry]{--bg:#f4f1ff;--milk:#ded7ff;--hot:#8f7df0;--main:#5b47c2;--ink:#281d5c;--soft:#635a93;--line:#cbc1f5;--check:rgba(143,125,240,.3)}
+[data-tema=matcha]{--bg:#f3f9ec;--milk:#d6edc9;--hot:#7cb866;--main:#3f7a35;--ink:#1f3a1b;--soft:#547049;--line:#b9daa8;--check:rgba(124,184,102,.32)}
+[data-tema=peach]{--bg:#fff4ea;--milk:#ffdcc4;--hot:#ff9457;--main:#b84a12;--ink:#4b200b;--soft:#87553b;--line:#f7c7a6;--check:rgba(255,148,87,.3)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--milk);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 NunitoS,"Nunito Sans",system-ui,"PingFang SC",sans-serif;overflow-x:clip;min-height:100dvh}
+h1,h2,.num{font-family:Grand,"PingFang SC","Comic Sans MS",cursive;font-weight:800;line-height:1.15;margin:0;overflow-wrap:anywhere}
+h1{font-size:30px}h2{font-size:21px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{display:grid;place-items:center;text-align:center;text-decoration:none;background:var(--main);color:#fff;font-weight:800;border-radius:99px;padding:9px 20px;min-height:46px}
+.btn.alt{background:var(--milk);color:var(--ink)}.btn.danger{background:#fff;color:#b00020;box-shadow:inset 0 0 0 1.5px #e9a5b1}
+.soft{color:var(--soft);font-size:14px}.link{color:var(--main);font-weight:800;font-size:15px}
+.patch{position:relative;background:#fff;border-radius:24px;padding:18px}
+.patch::before{content:"";position:absolute;inset:5px;border:2px dashed var(--line);border-radius:19px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="bow" viewBox="0 0 120 84"><path d="M57 42C50 56 40 67 27 76l14-1 5 8c9-11 15-25 18-40z" fill="#e8799b"/><path d="M63 42c7 14 17 25 30 34l-14-1-5 8C65 72 59 58 56 43z" fill="#e8799b"/><path d="M60 35C46 10 14-1 7 11 1 23 3 44 11 54c9 8 35-2 49-15z" fill="#ffb3c8"/><path d="M60 35C74 10 106-1 113 11c6 12 4 33-4 43-9 8-35-2-49-15z" fill="#ffb3c8"/><path d="M56 36C42 24 26 20 17 23c-3 7-2 16 1 21 11 1 27-2 38-8zM64 36c14-12 30-16 39-13 3 7 2 16-1 21-11 1-27-2-38-8z" fill="#e8799b"/><rect x="49" y="25" width="22" height="23" rx="8" fill="#ffb3c8"/></symbol>
+<symbol id="berry" viewBox="0 0 130 140">
+<g stroke="#fff" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" fill="#fff"><path d="M65 128C38 124 14 90 16 61c1-19 21-27 49-23 28-4 48 4 49 23 2 29-22 63-49 67z"/><path d="M65 41c-10 8-23 10-34 4 7-4 11-9 13-14-7 0-13-2-18-7 13-4 28-2 39 7 11-9 26-11 39-7-5 5-11 7-18 7 2 5 6 10 13 14-11 6-24 4-34-4zM65 28c-1-7 1-13 6-17"/><path d="M49 124l-3 8M81 124l3 8M17 82l-9 8M113 82l9-8"/></g>
+<path d="M49 122l-3 10M81 122l3 10M19 81l-11 9M111 81l11-9" stroke="#c91f52" stroke-width="7" stroke-linecap="round"/>
+<path d="M65 128C38 124 14 90 16 61c1-19 21-27 49-23 28-4 48 4 49 23 2 29-22 63-49 67z" fill="#f0517d"/>
+<path d="M65 128c27-4 51-38 49-67-1-8-5-14-12-18 4 32-12 62-47 82 3 2 6 3 10 3z" fill="#d9366a"/>
+<path d="M27 60c1-6 5-9 10-10" stroke="#ffc2d2" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g fill="#ffe48f"><ellipse cx="65" cy="55" rx="2.3" ry="3.6"/><ellipse cx="88" cy="57" rx="2.3" ry="3.6"/><ellipse cx="45" cy="58" rx="2.3" ry="3.6"/><ellipse cx="51" cy="106" rx="2.3" ry="3.6"/><ellipse cx="78" cy="107" rx="2.3" ry="3.6"/><ellipse cx="65" cy="117" rx="2.3" ry="3.6"/></g>
+<path d="M65 28c-1-7 1-13 6-17" stroke="#3f8f45" stroke-width="6" stroke-linecap="round" fill="none"/>
+<path d="M65 41c-10 8-23 10-34 4 7-4 11-9 13-14-7 0-13-2-18-7 13-4 28-2 39 7 11-9 26-11 39-7-5 5-11 7-18 7 2 5 6 10 13 14-11 6-24 4-34-4z" fill="#63b85f"/>
+<ellipse cx="34" cy="86" rx="7" ry="4.5" fill="#ff9db8"/><ellipse cx="96" cy="86" rx="7" ry="4.5" fill="#ff9db8"/>
+<use href="#bow" x="72" y="10" width="46" height="32"/></symbol>
+<pattern id="kain" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#fff"/><path d="M0 0h8v16H0zM0 0h16v8H0z" fill="var(--hot)" opacity=".45"/></pattern>
+</svg>
+
+<style>
+#app{max-width:600px;margin:auto;padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+.cloth{background-color:#fff;background-image:repeating-linear-gradient(0deg,var(--check) 0 13px,transparent 13px 26px),repeating-linear-gradient(90deg,var(--check) 0 13px,transparent 13px 26px)}
+header{padding:calc(12px + env(safe-area-inset-top)) 16px 14px;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;top:100%;height:15px;margin-top:-1px;background:radial-gradient(circle at 12px 3px,#fff 11.6px,transparent 12.2px) 0 0/24px 15px repeat-x}
+.hi{display:flex;align-items:center;gap:8px}.hi h1{flex:1;font-size:21px}.hi h1 span{display:inline-block;background:#fff;border-radius:14px;padding:9px 14px 6px}
+.ic{width:46px;height:46px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--main);flex:none}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main{padding:32px 16px 0}
+.talk{display:grid;grid-template-columns:118px 1fr;gap:16px;align-items:center}
+.say{position:relative;background:#fff;border-radius:22px;padding:14px 16px}
+.say::before{content:"";position:absolute;left:-13px;top:50%;border:8px solid transparent;border-right:14px solid #fff;border-left:0;margin-top:-8px}
+.say h2{font-size:19px;margin-bottom:4px}
+.jam{display:grid;grid-template-columns:1fr 116px;gap:6px;align-items:center;background:var(--main);color:#fff;border-radius:28px;padding:20px 16px 18px 22px;margin-top:18px}
+.jam::before{border-color:rgba(255,255,255,.45);border-radius:23px}
+.jam .num{font-size:clamp(27px,8.6vw,38px);margin:2px 0 10px}.jam svg{width:116px;height:134px}.jam .link{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);margin-top:12px;padding:18px 8px}
+.trio b{display:block;font:800 clamp(14px,4vw,18px)/1.3 Grand,PingFang SC,cursive;color:var(--ink)}
+section{margin-top:28px}.head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.week button,.cal button{background:#fff;border-radius:16px;font-size:13px;line-height:1.3;color:var(--soft);padding:7px 0 5px;display:grid;justify-items:center}
+.week b{font:800 18px/1.3 Grand,PingFang SC,cursive;color:var(--ink)}.week .now{background:var(--butter)}
+.dot{height:15px;display:flex}.dot svg{width:15px;height:16px;margin:0 -2px}
+.row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:#fff;border-radius:18px;padding:11px 14px 11px 16px;margin-top:8px}
+.row strong{display:block;font:700 17px/1.3 Grand,PingFang SC,cursive;overflow-wrap:anywhere}
+.pill{font-size:13px;font-weight:800;border-radius:99px;padding:4px 11px;background:var(--leaf);color:#1f4a1b;white-space:nowrap}.pill.soon{background:var(--butter);color:#5b4200}.pill.late{background:#b3123f;color:#fff}
+.note{background:var(--butter);color:#4d3800;border-radius:20px;padding:13px 16px;margin-top:18px;font-size:15px}.note .link{color:#8a1240}
+.steps{display:flex;overflow-x:auto;gap:8px;margin:0 -16px;padding:4px 16px 8px;scrollbar-width:none}.steps::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:99px;background:#fff;padding:8px 15px;font-weight:700;font-size:15px}.chip[aria-pressed=true]{background:var(--main);color:#fff}
+.find{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0 10px}.find input,.find select{margin:0}
+.job{background:#fff;border-radius:24px;margin-top:14px;overflow:hidden}
+.job .top{--c:var(--milk);display:block;width:100%;text-align:left;background:var(--c);padding:13px 16px 11px;border-bottom:2px dashed #fff}
+.s1 .top{--c:var(--sky)}.s2 .top{--c:var(--butter)}.s3 .top{--c:var(--lilac)}.s4 .top{--c:var(--leaf)}.s5 .top{--c:#e9e2e4}
+.job strong{font:800 20px/1.25 Grand,PingFang SC,cursive;display:block;overflow-wrap:anywhere}.job .top span{font-size:14px;color:#54303d}
+.job .in{padding:12px 16px 15px}.line{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 12px;font-size:15px}
+.prog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0 5px}.prog i{height:9px;border-radius:9px;background:var(--milk)}.prog .on{background:var(--hot)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.quick>*{flex:1 1 auto;padding:8px 14px;font-size:15px;min-height:44px}
+.empty{text-align:center;padding:20px 12px}.empty>svg{width:104px;height:112px}.empty p{margin:8px auto 14px;max-width:34ch}.empty .btn{margin:auto}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:13px;color:var(--soft);margin-top:10px;position:relative}
+.cal button{min-height:52px;padding:5px 0 2px;background:var(--bg);font-size:15px;font-weight:700;color:var(--ink)}.cal .now{background:var(--butter)}.cal [aria-pressed=true]{background:var(--main);color:#fff}
+.bar{display:grid;grid-template-columns:36px 1fr 104px;gap:10px;align-items:center;padding:6px 0;font-size:15px;position:relative}
+.bar span{background:var(--bg);border-radius:12px;height:24px;overflow:hidden}.bar span i{display:block;height:100%;background:var(--hot);border-radius:12px}.bar.now span i{background:var(--main)}.bar b{font-weight:800;text-align:right}
+.brand{grid-template-columns:30% 1fr 104px}.brand>:first-child{overflow-wrap:anywhere;line-height:1.25}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.pair>div{background:var(--butter);color:#4d3800;border-radius:20px;padding:13px 15px;font-size:14px}.pair>:nth-child(2){background:var(--sky);color:#1c3563}.pair>:nth-child(3){background:var(--lilac);color:#3a2670}.pair>:nth-child(4){background:var(--leaf);color:#1f4a1b}.pair .num{font-size:19px}
+.stack{display:grid;gap:10px;margin-top:10px}
+.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}.themes button{background:#fff;border-radius:18px;padding:10px 2px 8px;font-size:13px;font-weight:700;display:grid;justify-items:center;gap:5px}.langs{grid-template-columns:repeat(3,1fr)}.langs button{font-size:15px;align-content:center;min-height:48px}.themes i{width:30px;height:30px;border-radius:50%}.themes [aria-pressed=true]{box-shadow:0 0 0 3px var(--main)}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:9px 8px calc(5px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -4px 18px -8px rgba(74,16,39,.35)}
+nav>div{max-width:560px;margin:auto;display:grid;grid-template-columns:1fr 1fr 74px 1fr 1fr;gap:4px;align-items:center}
+nav button{font-size:13px;font-weight:800;color:var(--soft);display:grid;justify-items:center;min-height:52px;align-content:center;background:#fff;border-radius:18px;line-height:1.3}
+nav [aria-current]{color:#fff;background:var(--main)}
+nav .add{background:none;margin-top:-40px;position:relative;height:86px}nav .add>svg{width:80px;height:86px}
+nav .add b{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#c91f52}nav .add .i{stroke-width:3.4;width:22px;height:22px}
+</style>
+<div id="app"><header class="cloth"><div class="hi"><h1><span id="halo"></span></h1><button class="ic" data-tab="set" aria-label="Atur"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></header><main id="view"></main></div>
+<nav class="cloth" aria-label="Menu utama"><div>
+<button data-tab="home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4zM10 20v-5h4v5"/></svg>Beranda</button>
+<button data-tab="jobs"><svg class="i" viewBox="0 0 24 24"><path d="M3 11h18l-2 9H5zM7 11a5 5 0 0110 0M9 14v3M15 14v3"/></svg>Job</button>
+<button class="add" data-act="new" aria-label="Tambah job"><svg aria-hidden="true"><use href="#berry"/></svg><b><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></b></button>
+<button data-tab="cal"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Kalender</button>
+<button data-tab="cuan"><svg class="i" viewBox="0 0 24 24"><path d="M7 4h10v3H7zM6 7h12c2 3 2 13 0 13H6C4 20 4 10 6 7zM5 13h14"/></svg>Cuan</button>
+</div></nav>
+
+<style>
+dialog{border:0;padding:0;color:inherit;background:var(--bg);width:100%;max-width:600px;max-height:92dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow-y:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(60,14,34,.5)}dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.bar-top{position:sticky;top:0;z-index:2;background:var(--milk);border-bottom:2px dashed #fff;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 18px}
+.body{padding:18px 16px calc(24px + env(safe-area-inset-bottom))}
+label{display:block;font-weight:800;font-size:15px;margin-bottom:14px}
+input,select,textarea{display:block;width:100%;margin-top:4px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px;min-height:46px;font-weight:500;font-size:16px;-webkit-appearance:none;appearance:none}
+input::-webkit-date-and-time-value{text-align:left}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2385475c' stroke-width='2'/%3E%3C/svg%3E") right 12px center/12px no-repeat;padding-right:32px}
+textarea{min-height:84px;resize:vertical}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;margin:0}.check input{width:28px;height:28px;min-height:0;margin:0;padding:0;border-radius:9px;flex:none}.check input:checked{background:var(--main) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l5 5 9-10' fill='none' stroke='white' stroke-width='3.5'/%3E%3C/svg%3E") center/22px no-repeat;border-color:var(--main)}
+dl{margin:14px 0 0}dl div{display:grid;grid-template-columns:112px 1fr;gap:10px;padding:10px 0;border-bottom:2px dashed var(--line)}
+dt{color:var(--soft);font-size:15px}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}dd a{color:var(--main);font-weight:700}
+.pay{margin-top:20px}.pay ul{list-style:none;margin:8px 0 12px;padding:0}.pay li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.x{color:var(--main);font-weight:800;font-size:14px;padding:0 6px}.acts{display:flex;gap:10px;margin-top:18px}.acts>*{flex:1}
+#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));bottom:auto;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:99px;padding:11px 20px;font-weight:700;width:max-content;max-width:88vw;margin:0;border:0}
+
+/* Gerak dan sentuhan */
+button,.btn,.row{transition:transform .14s cubic-bezier(.3,1.6,.6,1)}button:active,.btn:active{transform:scale(.94)}.row:active,.job .top:active{transform:scale(.98)}
+.beri{width:118px;height:127px;border-radius:40px}.beri svg{width:118px;height:127px;overflow:visible;transform-origin:50% 95%;animation:goyang 3.2s ease-in-out infinite}
+.beri.hop svg{animation:lompat .7s cubic-bezier(.3,.7,.4,1)}.mata{transform-box:fill-box;transform-origin:center;animation:kedip 4.6s infinite}
+@keyframes goyang{50%{transform:rotate(3deg) scaleY(1.02)}}@keyframes kedip{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes lompat{0%{transform:scale(1.12,.84)}35%{transform:translateY(-26px) scale(.94,1.08) rotate(-7deg)}70%{transform:scale(1.1,.88)}100%{transform:none}}
+.say.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.04)}}
+.toples{height:134px;border-radius:30px}.toples>svg{overflow:visible}.isi{transition:transform 1.1s cubic-bezier(.3,1.25,.5,1)}.ombak{animation:ombak 3.4s linear infinite}@keyframes ombak{to{transform:translateX(-64px)}}
+.toples.shake>svg{animation:kocok .6s;transform-origin:50% 90%}@keyframes kocok{20%{transform:rotate(-8deg)}45%{transform:rotate(7deg)}70%{transform:rotate(-4deg)}}
+.jatuh use{opacity:0}.shake .jatuh use{animation:jatuh .9s ease-in both}.shake .jatuh use:nth-child(2){animation-delay:.14s}.shake .jatuh use:nth-child(3){animation-delay:.28s}
+@keyframes jatuh{0%{opacity:1;transform:translateY(-10px) rotate(-30deg)}80%{opacity:1}100%{opacity:0;transform:translateY(92px) rotate(60deg)}}
+.trio{align-items:stretch}.trio>button{font-size:13px;color:var(--soft);padding:0 5px;text-align:center;line-height:1.5}.trio>button+button{border-left:2px dashed var(--line)}
+nav [aria-current]>svg{animation:loncat .4s}@keyframes loncat{40%{transform:translateY(-6px) scale(1.12)}}
+.geser{position:relative;margin-top:14px;touch-action:pan-y;user-select:none;-webkit-user-select:none}.geser .job{margin:0;position:relative;transition:transform .28s cubic-bezier(.3,1.3,.5,1)}.geser.drag .job{transition:none}
+.balik{position:absolute;inset:1px;border-radius:24px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-weight:800;font-size:14px;background:var(--leaf);color:#1f4a1b;opacity:0}.balik span{max-width:88px;line-height:1.25}.balik span+span{text-align:right}
+.drag .balik{opacity:1}.balik.kiri{background:var(--butter);color:#5b4200}.balik span{visibility:hidden}.balik.kanan span:first-child,.balik.kiri span:last-child{visibility:visible}.balik.siap span{transform:scale(1.12)}
+.prog .baru{animation:isi .5s cubic-bezier(.3,1.5,.5,1);transform-origin:left}@keyframes isi{from{transform:scaleX(0)}}
+.masuk .bar span i{animation:isi .7s cubic-bezier(.3,1,.4,1) backwards;transform-origin:left}
+button.bar{width:100%;text-align:left}.bar[aria-expanded=true]{font-weight:800}.rinci{background:var(--bg);border-radius:16px;padding:8px 14px;margin:2px 0 8px;font-size:15px;position:relative}.rinci p{display:flex;justify-content:space-between;gap:10px;padding:4px 0}
+.cal{touch-action:pan-y}.cal.maju{animation:maju .28s}.cal.mundur{animation:mundur .28s}@keyframes maju{from{transform:translateX(36px);opacity:.2}}@keyframes mundur{from{transform:translateX(-36px);opacity:.2}}
+#detail .bar-top,#bill .bar-top{touch-action:none;padding-top:18px;cursor:grab}#detail .bar-top::before,#bill .bar-top::before{content:"";position:absolute;left:50%;top:7px;width:44px;height:5px;border-radius:9px;margin-left:-22px;background:var(--main);opacity:.4}
+#toast button{color:var(--butter);font-weight:800;margin:-11px -8px -11px 10px;padding:0 8px}
+#pesta{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;pointer-events:none;overflow:hidden}#pesta svg{position:absolute;width:28px;height:30px}
+</style>
+<dialog id="detail" aria-label="Detail job"></dialog>
+<dialog id="bill" aria-label="Pesan tagihan"></dialog>
+<dialog id="form" aria-labelledby="fTitle"><form id="f" novalidate>
+<div class="bar-top"><h2 id="fTitle">Job baru</h2><button type="button" class="link" data-act="cancelForm">Batalkan</button></div>
+<div class="body">
+<label>Nama brand<input id="brand" name="brand" autocomplete="off"></label>
+<label>Produk<input id="produk" name="produk" autocomplete="off"></label>
+<div class="two"><label>Platform<select id="platform" name="platform"><option>TikTok Shop<option>Shopee<option>Tokopedia<option>Lazada<option>Instagram<option>YouTube<option>Threads<option>Lainnya</select></label>
+<label>Jenis<select id="jenis" name="jenis"><option>Komisi<option>Fee<option>Fee + komisi<option>Barter<option>Barter + fee</select></label>
+<label>Status<select id="status" name="status"></select></label>
+<label>Deadline<input id="deadline" name="deadline" type="date"></label>
+<label>Fee (Rp)<input id="fee" name="fee" inputmode="numeric" data-rp placeholder="0" autocomplete="off"></label>
+<label>Komisi (%)<input id="persen" name="persen" inputmode="decimal" placeholder="10" autocomplete="off"></label></div>
+<label>Nilai produk barter (Rp)<input id="nilai" name="nilai" inputmode="numeric" data-rp placeholder="0" autocomplete="off"></label>
+<label>Yang harus dibuat<textarea id="brief" name="brief" placeholder="Misal: 2 video TikTok, 1 story"></textarea></label>
+<div class="two"><label>Nama PIC<input id="pic" name="pic" autocomplete="off"></label><label>WhatsApp PIC<input id="wa" name="wa" type="tel" autocomplete="off" placeholder="08..."></label></div>
+<label>Link affiliate<input id="link" name="link" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></label>
+<label>Link konten yang sudah tayang<input id="post" name="post" inputmode="url" autocapitalize="off" autocomplete="off" placeholder="https://"></label>
+<label>Catatan<textarea id="catatan" name="catatan"></textarea></label>
+<button class="btn" style="width:100%">Simpan job</button>
+</div></form></dialog>
+<div id="pesta" popover="manual" aria-hidden="true"></div>
+<div id="toast" popover="manual" role="status"></div>
+
+<script>
+{
+let lang='id';
+const $=i=>document.getElementById(i), DEMO=document.body.hasAttribute('data-demo');
+const ST=['Nego','Deal','Bikin konten','Tayang','Selesai','Batal'];
+const BL={id:'Jan Feb Mar Apr Mei Jun Jul Agu Sep Okt Nov Des',en:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec',zh:'1月 2月 3月 4月 5月 6月 7月 8月 9月 10月 11月 12月'};
+const BP={id:'Januari Februari Maret April Mei Juni Juli Agustus September Oktober November Desember',en:'January February March April May June July August September October November December',zh:BL.zh};
+const HR={id:'Min Sen Sel Rab Kam Jum Sab',en:'Sun Mon Tue Wed Thu Fri Sat',zh:'日 一 二 三 四 五 六'};
+const LG=[['id','Indonesia'],['en','English'],['zh','中文']];
+const bl=i=>BL[lang].split(' ')[i],hr=i=>HR[lang].split(' ')[i];
+// Kamus: teks Indonesia sebagai kunci, lalu [Inggris, Mandarin]. {0} diganti isinya.
+const KAMUS={
+"Beranda":["Home", "首页"],
+"Job":["Jobs", "合作"],
+"Kalender":["Calendar", "日历"],
+"Cuan":["Earnings", "收入"],
+"Atur":["Settings", "设置"],
+"Menu utama":["Main menu", "主菜单"],
+"Tambah job":["Add job", "添加合作"],
+"Batal":["Cancelled", "已取消"],
+"Batalkan":["Cancel", "取消"],
+"Tutup":["Close", "关闭"],
+"Nama brand":["Brand name", "品牌名称"],
+"Produk":["Product", "产品"],
+"Platform":["Platform", "平台"],
+"Jenis":["Type", "类型"],
+"Status":["Status", "状态"],
+"Deadline":["Deadline", "截止日期"],
+"Fee (Rp)":["Fee (Rp)", "固定费用 (Rp)"],
+"Komisi (%)":["Commission (%)", "佣金 (%)"],
+"Nilai produk barter (Rp)":["Barter product value (Rp)", "置换产品价值 (Rp)"],
+"Yang harus dibuat":["What to make", "需要制作的内容"],
+"Misal: 2 video TikTok, 1 story":["E.g. 2 TikTok videos, 1 story", "例如：2 条 TikTok 视频、1 条快拍"],
+"Nama PIC":["Contact name", "联系人"],
+"WhatsApp PIC":["Contact WhatsApp", "联系人 WhatsApp"],
+"Link affiliate":["Affiliate link", "推广链接"],
+"Link konten yang sudah tayang":["Published content link", "已发布内容链接"],
+"Catatan":["Notes", "备注"],
+"Simpan job":["Save job", "保存合作"],
+"Lainnya":["Other", "其他"],
+"Komisi":["Commission", "佣金"],
+"Fee":["Fee", "固定费用"],
+"Fee + komisi":["Fee + commission", "固定费用 + 佣金"],
+"Barter":["Barter", "产品置换"],
+"Barter + fee":["Barter + fee", "置换 + 固定费用"],
+"Nego":["Negotiating", "洽谈中"],
+"Deal":["Deal", "已确认"],
+"Bikin konten":["Creating", "制作中"],
+"Tayang":["Posted", "已发布"],
+"Selesai":["Done", "已完成"],
+"Telat {0} hari":["{0} days late", "逾期 {0} 天"],
+"Hari ini":["Today", "今天"],
+"Besok":["Tomorrow", "明天"],
+"{0} hari lagi":["In {0} days", "还有 {0} 天"],
+"Gagal menyimpan. Memori browser penuh atau diblokir.":["Couldn't save. Browser storage is full or blocked.", "保存失败。浏览器存储空间已满或被禁用。"],
+"Toples terisi {0} persen":["Jar is {0} percent full", "果酱罐已装 {0}%"],
+"Sisa fee {0}":["Fee left {0}", "待付费用 {0}"],
+"Fee {0}":["Fee {0}", "固定费用 {0}"],
+"Masuk {0}":["Received {0}", "已收 {0}"],
+"Komisi {0}%":["Commission {0}%", "佣金 {0}%"],
+"Barter {0}":["Barter {0}", "置换 {0}"],
+" di ":[" on ", "，"],
+"Lanjut ke {0}":["Move to {0}", "进入“{0}”"],
+"Tagih":["Send bill", "催款"],
+"Uang masuk":["Money in", "收款"],
+"Halo, aku Beri!":["Hi, I'm Beri!", "你好，我是 Beri！"],
+"Catat job pertamamu, nanti aku bantu ingat deadline-nya.":["Add your first job and I'll keep track of the deadline.", "记下你的第一个合作，我来帮你留意截止日期。"],
+"{0} job lewat deadline":["{0} overdue", "{0} 个合作已逾期"],
+"Mulai dari {0} dulu, yuk.":["Let's start with {0}.", "先从 {0} 开始吧。"],
+"{0} deadline sudah dekat":["{0} due soon", "{0} 个即将截止"],
+"{0} ditunggu {1}.":["{0}: {1}.", "{0}：{1}。"],
+"Semua aman":["All good", "一切顺利"],
+"Tidak ada deadline sampai besok.":["Nothing is due today or tomorrow.", "今天和明天都没有截止事项。"],
+"Pasang dulu di iPhone":["Install it on your iPhone first", "请先安装到 iPhone"],
+"Di Safari, tap tombol Bagikan, lalu pilih “Tambah ke Layar Utama”. Mulai mencatat dari aplikasi yang sudah terpasang, karena catatan di Safari tersimpan terpisah.":["In Safari, tap Share, then “Add to Home Screen”. Start your notes in the installed app, because notes in Safari are stored separately.", "在 Safari 中轻点“共享”，然后选择“添加到主屏幕”。请在安装好的应用里开始记录，因为 Safari 中的记录是分开保存的。"],
+"Masuk bulan ini":["Received this month", "本月收款"],
+"Target tercapai, toplesnya penuh!":["Goal reached, the jar is full!", "目标达成，果酱罐装满了！"],
+"Kurang {0} lagi":["{0} to go", "还差 {0}"],
+"Ubah target":["Change goal", "修改目标"],
+"Pasang target supaya toplesnya terisi.":["Set a goal to start filling the jar.", "设定目标，开始装满果酱罐。"],
+"Pasang target":["Set a goal", "设定目标"],
+"Belum dibayar":["Unpaid", "未付款"],
+"Nilai barter":["Barter value", "置换价值"],
+"Job aktif":["Active jobs", "进行中"],
+"Brand dan angka di sini masih data contoh.":["The brands and numbers here are sample data.", "这里的品牌和数字都是示例数据。"],
+"Hapus data contoh":["Delete sample data", "删除示例数据"],
+"7 hari ke depan":["Next 7 days", "未来 7 天"],
+"Kerjakan dulu":["Do these first", "优先处理"],
+"Semua job":["All jobs", "全部合作"],
+"Belum ada deadline.":["No deadlines yet.", "暂无截止日期。"],
+"Lihat dengan data contoh":["Try it with sample data", "用示例数据看看"],
+"Daftar job":["Job list", "合作列表"],
+"Cari job":["Search jobs", "搜索合作"],
+"Cari brand atau produk":["Search brand or product", "搜索品牌或产品"],
+"Urutkan":["Sort", "排序"],
+"Terbaru":["Newest", "最新"],
+"Semua":["All", "全部"],
+"Bulan sebelumnya":["Previous month", "上个月"],
+"Bulan berikutnya":["Next month", "下个月"],
+"Tidak ada deadline di tanggal ini.":["Nothing is due on this date.", "这一天没有截止事项。"],
+"Tambah job di tanggal ini":["Add a job on this date", "在这一天添加合作"],
+"Total uang masuk yang tercatat":["Total recorded income", "已记录的总收款"],
+"Dari komisi":["From commission", "来自佣金"],
+"Dari fee":["From fees", "来自固定费用"],
+"6 bulan terakhir":["Last 6 months", "最近 6 个月"],
+"Brand paling cuan":["Top earning brands", "收入最高的品牌"],
+"Belum ada uang masuk. Buka salah satu job, lalu catat fee atau komisi yang sudah cair.":["No income yet. Open a job, then record a fee or commission you've received.", "还没有收款。打开一个合作，记录已到账的费用或佣金。"],
+"Menunggu dibayar":["Waiting for payment", "等待付款"],
+"Buat pesan tagihan":["Write a payment message", "生成催款消息"],
+"Bahasa":["Language", "语言"],
+"Warna aplikasi":["App colour", "应用颜色"],
+"Stroberi":["Strawberry", "草莓"],
+"Blueberry":["Blueberry", "蓝莓"],
+"Matcha":["Matcha", "抹茶"],
+"Peach":["Peach", "蜜桃"],
+"Nama panggilan":["Your name", "昵称"],
+"Target uang masuk per bulan (Rp)":["Monthly income goal (Rp)", "每月收款目标 (Rp)"],
+"Info pembayaran untuk tagihan":["Payment details for bills", "催款用的收款信息"],
+"Misal: nama bank, nomor rekening, atas nama":["E.g. bank name, account number, account holder", "例如：银行名称、账号、户名"],
+"Cadangan data":["Back up your data", "数据备份"],
+"Catatan hanya ada di HP ini. Kalau aplikasinya dihapus, catatannya ikut hilang. Simpan cadangan seminggu sekali ya.":["Your notes are only on this phone. If you delete the app, they're gone too. Save a backup once a week.", "记录只保存在这部手机上。删除应用后，记录也会一起消失。建议每周备份一次。"],
+"Simpan cadangan":["Save backup", "保存备份"],
+"Ekspor ke Excel (CSV)":["Export to Excel (CSV)", "导出到 Excel (CSV)"],
+"Salin teks cadangan":["Copy backup text", "复制备份文本"],
+"Pulihkan cadangan":["Restore a backup", "恢复备份"],
+"Job dari cadangan ditambahkan ke catatan yang ada. Job yang sama akan diperbarui.":["Jobs from the backup are added to your notes. Matching jobs are updated.", "备份中的合作会添加到现有记录，相同的合作会被更新。"],
+"Pilih file cadangan":["Choose a backup file", "选择备份文件"],
+"Atau tempel teks cadangan":["Or paste backup text", "或粘贴备份文本"],
+"Pulihkan dari teks":["Restore from text", "从文本恢复"],
+"Hapus semua":["Delete everything", "全部删除"],
+"Hapus semua job":["Delete all jobs", "删除所有合作"],
+"Tidak ada job yang cocok dengan pencarian ini.":["No jobs match this search.", "没有符合搜索条件的合作。"],
+"Tampilkan semua":["Show all", "显示全部"],
+"Belum ada kerja sama yang dicatat.":["No jobs recorded yet.", "还没有记录任何合作。"],
+"Selamat malam":["Good evening", "晚上好"],
+"Selamat pagi":["Good morning", "早上好"],
+"Selamat siang":["Good afternoon", "中午好"],
+"Selamat sore":["Good afternoon", "下午好"],
+"Yang dibuat":["To make", "制作内容"],
+"PIC":["Contact", "联系人"],
+"Link konten":["Content link", "内容链接"],
+"Salin link":["Copy link", "复制链接"],
+"Produk barter sudah diterima":["Barter product received", "已收到置换产品"],
+"Hapus":["Delete", "删除"],
+"Belum ada. Catat setiap kali fee atau komisi cair.":["Nothing yet. Record each fee or commission as it arrives.", "暂无记录。每次费用或佣金到账时记一笔。"],
+"Buat tagihan":["Write a bill", "生成催款"],
+"Tanggal cair":["Date received", "到账日期"],
+"Jumlah (Rp)":["Amount (Rp)", "金额 (Rp)"],
+"Catat uang masuk":["Record money in", "记录收款"],
+"Edit job":["Edit job", "编辑合作"],
+"Hapus job":["Delete job", "删除合作"],
+"Job baru":["New job", "新合作"],
+"Tagihan {0}":["Bill for {0}", "{0} 催款"],
+"Bahasa pesan":["Message language", "消息语言"],
+"Pesan":["Message", "消息"],
+"Isi info pembayaran di menu Atur supaya otomatis masuk ke pesan ini.":["Add your payment details in Settings to include them here automatically.", "在“设置”中填写收款信息，就会自动加入这条消息。"],
+"Buka di WhatsApp":["Open in WhatsApp", "在 WhatsApp 中打开"],
+"Salin pesan":["Copy message", "复制消息"],
+"Halo {0},":["Hi {0},", "{0}，你好！"],
+"Kak":["there", "您"],
+" ini {0}.":[" this is {0}.", "我是 {0}。"],
+" Aku mau konfirmasi pembayaran kerja sama {0}.":[" I'd like to follow up on the payment for our {0} collaboration.", "想跟您确认一下 {0} 合作的付款。"],
+"Pekerjaan: {0}":["Work: {0}", "工作内容：{0}"],
+"Sisa fee: {0}":["Amount due: {0}", "待付金额：{0}"],
+"Pembayaran ke:":["Pay to:", "收款信息："],
+"Terima kasih ya, senang bisa kerja sama!":["Thank you, it's been lovely working with you!", "谢谢，很高兴与您合作！"],
+"Isi nama brand dulu ya":["Enter the brand name first", "请先填写品牌名称"],
+"Job tersimpan":["Job saved", "合作已保存"],
+"{0} job dipulihkan":["{0} jobs restored", "已恢复 {0} 个合作"],
+"Cadangan tidak terbaca. Pastikan file atau teksnya lengkap.":["Can't read this backup. Check that the file or text is complete.", "无法读取备份。请确认文件或文本完整。"],
+"Tap lagi untuk hapus":["Tap again to delete", "再点一次删除"],
+"Tidak bisa menyalin di sini":["Can't copy here", "此处无法复制"],
+"Data contoh dihapus":["Sample data deleted", "示例数据已删除"],
+"Link disalin":["Link copied", "链接已复制"],
+"Pesan disalin":["Message copied", "消息已复制"],
+"Isi jumlahnya dulu":["Enter the amount first", "请先填写金额"],
+"Uang masuk tercatat":["Money in recorded", "收款已记录"],
+"Job dihapus":["Job deleted", "合作已删除"],
+"Semua job dihapus":["All jobs deleted", "所有合作已删除"],
+"Teks cadangan disalin":["Backup text copied", "备份文本已复制"],
+"Status: {0}":["Status: {0}", "状态：{0}"],
+"Detail job":["Job details", "合作详情"],
+"Pesan tagihan":["Payment message", "催款消息"],
+"Brand":["Brand", "品牌"],
+"Komisi %":["Commission %", "佣金 %"],
+"Fee masuk":["Fee received", "已收费用"],
+"Komisi masuk":["Commission received", "已收佣金"],
+"WhatsApp":["WhatsApp", "WhatsApp"],
+"Sapa Beri":["Say hi to Beri", "和 Beri 打招呼"],
+"Goyang toples":["Shake the jar", "摇一摇果酱罐"],
+"Hihi, geli!":["Hehe, that tickles!", "嘻嘻，好痒！"],
+"Satu konten hari ini juga sudah hebat.":["One piece of content today is already great.", "今天完成一条内容就很棒了。"],
+"Jangan lupa minum air ya.":["Don't forget to drink some water.", "别忘了喝水哦。"],
+"Fee yang belum cair boleh ditagih, kok.":["It's okay to ask for the fee you're owed.", "没到账的费用，可以大方去催。"],
+"Link affiliate-nya sudah ditaruh di bio?":["Is your affiliate link in your bio yet?", "推广链接放到主页简介了吗？"],
+"Aku temani sampai selesai!":["I'm with you until it's done!", "我会陪你到完成！"],
+"Geser kartu ke kanan untuk lanjut status, ke kiri untuk catat uang masuk.":["Swipe a card right to move it forward, left to record money in.", "向右滑动卡片进入下一状态，向左滑动记录收款。"],
+"Urungkan":["Undo", "撤销"],
+"Tap bulan untuk lihat rinciannya.":["Tap a month to see the details.", "点按月份查看明细。"],
+"Belum ada uang masuk di bulan ini.":["No money came in this month.", "这个月没有收款。"]
+};
+const L=(k,...a)=>(lang==='id'?k:KAMUS[k]?.[lang==='en'?0:1]??k).replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const TM=[['stroberi','Stroberi','#f0517d','#ffd0dc'],['blueberry','Blueberry','#8f7df0','#ded7ff'],['matcha','Matcha','#7cb866','#d6edc9'],['peach','Peach','#ff9457','#ffdcc4']];
+const FIELDS=['brand','produk','platform','jenis','status','deadline','fee','persen','nilai','brief','pic','wa','link','post','catatan'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const drop=k=>{try{localStorage.removeItem(k)}catch{}};
+const iso=(d=new Date)=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus=n=>{const d=new Date;d.setDate(d.getDate()+n);return iso(d)};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const tgl=s=>{const d=pd(s);return lang==='zh'?`${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日`:`${d.getDate()} ${bl(d.getMonth())} ${d.getFullYear()}`};
+const left=s=>Math.round((pd(s)-pd(iso()))/864e5);
+const sisa=n=>n<0?L('Telat {0} hari',-n):n===0?L('Hari ini'):n===1?L('Besok'):L('{0} hari lagi',n);
+const angka=s=>Number(String(s??'').replace(/\D/g,''))||0;
+const titik=n=>n?n.toLocaleString('id-ID'):'';
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+const url=s=>/^https?:\/\//i.test(s)?s:'https://'+s;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const waLink=(n,t)=>{let d=String(n||'').replace(/\D/g,'');if(d[0]==='0')d='62'+d.slice(1);return d.length>8?`https://wa.me/${d}${t?'?text='+encodeURIComponent(t):''}`:''};
+
+const sample=()=>{const t=(tipe,jml,n)=>({id:uid(),tipe,jml,tgl:plus(n)});
+const j=o=>({id:uid(),contoh:true,made:Date.now(),fee:0,nilai:0,persen:'',deadline:'',brief:'',link:'',post:'',pic:'',wa:'',catatan:'',masuk:[],...o});return[
+j({brand:'Glow Melati',produk:'Serum bibir ceri',platform:'TikTok Shop',jenis:'Fee + komisi',status:2,deadline:plus(1),fee:750000,persen:'12',brief:'2 video review, 1 story',pic:'Kak Rara'}),
+j({brand:'Dapur Mungil',produk:'Cetakan kue bunga',platform:'Instagram',jenis:'Barter',status:1,deadline:plus(4),nilai:185000,brief:'1 reels resep kue'}),
+j({brand:'Kain Rindu',produk:'Dress linen',platform:'Shopee',jenis:'Komisi',status:3,deadline:plus(-6),persen:'10',masuk:[t('Komisi',486000,0),t('Komisi',312500,-31)]}),
+j({brand:'Harum Senja',produk:'Parfum vanila 30 ml',platform:'Instagram',jenis:'Barter + fee',status:4,deadline:plus(-20),fee:1200000,nilai:240000,terima:true,masuk:[t('Fee',1200000,0)]}),
+j({brand:'Pita & Co',produk:'Jepit rambut satin',platform:'TikTok Shop',jenis:'Komisi',status:0,deadline:plus(12),persen:'15',masuk:[t('Komisi',275000,-62)]})]};
+
+let jobs=get('pj_jobs',null),me=get('pj_nama',''),target=get('pj_target',DEMO?3000000:0),rek=get('pj_rek',''),tema=get('pj_tema','stroberi');
+lang=LG.some(l=>l[0]===get('pj_lang'))?get('pj_lang'):'id';
+if(!jobs||(DEMO&&jobs.length&&jobs.every(j=>j.contoh)))jobs=DEMO?sample():[];
+let tab='home',filter=-1,q='',sort='deadline',edit=null,armed=null,tt,cm=new Date(new Date().getFullYear(),new Date().getMonth(),1),cd=iso();
+const diam=matchMedia('(prefers-reduced-motion:reduce)');
+let batal=null,baru=null,uangLama=0,isiLama=0,buka=null,arah='';
+const pesta=(x=innerWidth/2,y=innerHeight/2)=>{const P=$('pesta');if(diam.matches||!P.animate)return;try{P.hidePopover()}catch{}try{P.showPopover()}catch{return}
+ P.innerHTML=Array.from({length:18},(_,i)=>`<svg style="left:${x-14}px;top:${y-15}px"><use href="#${i%3?'berry':'bow'}"/></svg>`).join('');
+ const a=[...P.children].map((s,i)=>{const t=i/18*6.28,d=80+Math.random()*130,X=Math.cos(t)*d,Y=Math.sin(t)*d-70;return s.animate([{transform:'scale(.2)',opacity:1},{transform:`translate(${X}px,${Y}px) rotate(${X}deg) scale(1.1)`,opacity:1,offset:.45},{transform:`translate(${X*1.2}px,${Y+230}px) rotate(${X*3}deg) scale(.7)`,opacity:0}],{duration:1100+Math.random()*500,easing:'cubic-bezier(.2,.7,.5,1)',fill:'forwards'}).finished});
+ Promise.all(a).then(()=>{try{P.hidePopover()}catch{}},()=>{})};
+const toast=(m,undo)=>{const t=$('toast');t.textContent=m;batal=undo||null;if(undo)t.insertAdjacentHTML('beforeend',`<button data-act="undo">${L('Urungkan')}</button>`);try{t.hidePopover()}catch{}try{t.showPopover()}catch{}clearTimeout(tt);tt=setTimeout(()=>{try{t.hidePopover()}catch{}},undo?4500:2200)};
+const save=()=>{if(!put('pj_jobs',jobs))toast(L('Gagal menyimpan. Memori browser penuh atau diblokir.'))};
+const total=(j,k)=>j.masuk.filter(p=>!k||p.tipe===k).reduce((a,p)=>a+p.jml,0);
+const owe=j=>j.status===5||j.status===0?0:Math.max(0,j.fee-total(j,'Fee'));
+const sum=f=>jobs.reduce((a,j)=>a+f(j),0);
+const bulan=k=>jobs.flatMap(j=>j.masuk).filter(p=>p.tgl.startsWith(k)).reduce((a,p)=>a+p.jml,0);
+const open=j=>j.status<3&&j.deadline;
+const cur=()=>jobs.find(x=>x.id===$('detail').dataset.id);
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent),alone=navigator.standalone||matchMedia('(display-mode: standalone)').matches;
+
+const face={
+semangat:'<g fill="#4a1027" class="mata"><ellipse cx="46" cy="76" rx="5" ry="6.5"/><ellipse cx="84" cy="76" rx="5" ry="6.5"/></g><circle cx="48" cy="73" r="2" fill="#fff"/><circle cx="86" cy="73" r="2" fill="#fff"/><path d="M56 84q9 12 18 0z" fill="#7c1236"/>',
+santai:'<path d="M39 78q7-8 14 0M77 78q7-8 14 0M58 86q7 6 14 0" fill="none" stroke="#4a1027" stroke-width="4" stroke-linecap="round"/>',
+panik:'<g fill="#4a1027"><circle cx="46" cy="76" r="5"/><circle cx="84" cy="76" r="5"/></g><path d="M39 66l10-3M91 66l-10-3" stroke="#4a1027" stroke-width="3" stroke-linecap="round"/><ellipse cx="65" cy="90" rx="5" ry="6" fill="#7c1236"/><path d="M106 48c-5 8-5 12 0 12s5-4 0-12z" fill="#9ed2ff"/>'};
+const beri=m=>`<svg viewBox="0 0 130 140" aria-hidden="true"><use href="#berry"/>${face[m]}</svg>`;
+const tinggi=p=>p>0?148-Math.min(1,p)*96:172;
+const jar=(p,dari)=>`<svg viewBox="0 0 130 156" role="img" aria-label="${L('Toples terisi {0} persen',Math.round(p*100))}"><defs><clipPath id="jc"><path d="M26 42h78c13 8 16 20 16 34v52c0 12-7 20-19 20H29c-12 0-19-8-19-20V76c0-14 3-26 16-34z"/></clipPath></defs>
+<g clip-path="url(#jc)"><rect width="130" height="156" fill="#fff" opacity=".28"/><g class="isi" id="isi" style="transform:translateY(${tinggi(dari)}px)"><g class="ombak"><path d="M0 0q16-9 32 0t32 0 32 0 32 0 32 0 32 0 32 0V170H0z" fill="#ff8fae"/></g><g fill="#ffe48f"><circle cx="34" cy="18" r="2.5"/><circle cx="96" cy="26" r="2.5"/><circle cx="66" cy="60" r="2.5"/></g></g><g class="jatuh">${[30,54,78].map(x=>`<use href="#berry" x="${x}" y="40" width="24" height="26"/>`).join('')}</g></g>
+<path d="M26 42h78c13 8 16 20 16 34v52c0 12-7 20-19 20H29c-12 0-19-8-19-20V76c0-14 3-26 16-34z" fill="none" stroke="#fff" stroke-width="4"/><path d="M21 70v34" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<path d="M20 12q45-12 90 0l8 28q-9 8-18 0-9 8-18 0-8 8-17 0-9 8-18 0-9 8-18 0-9 8-17 0z" fill="url(#kain)" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+<rect x="32" y="84" width="66" height="34" rx="10" fill="#fff"/><text x="65" y="108" text-anchor="middle" font-family="Grand,PingFang SC,cursive" font-weight="800" font-size="20" fill="#4a1027">${Math.round(p*100)}%</text></svg>`;
+const pill=j=>{const n=left(j.deadline);return `<span class="pill ${n<0?'late':n<3?'soon':''}">${sisa(n)}</span>`};
+const row=j=>`<button class="row" data-open="${esc(j.id)}"><span><strong>${esc(j.brand)}</strong><span class="soft">${esc(j.brief||j.produk||L(j.platform))}</span></span>${open(j)?pill(j):`<span class="soft">${L(ST[j.status])}</span>`}</button>`;
+const uang=j=>[owe(j)?L('Sisa fee {0}',rp(owe(j))):j.fee&&!total(j)?L('Fee {0}',rp(j.fee)):'',total(j)?L('Masuk {0}',rp(total(j))):'',!j.fee&&!total(j)&&j.persen?L('Komisi {0}%',j.persen):'',j.nilai?L('Barter {0}',rp(j.nilai)):''].filter(Boolean).join(lang==='zh'?'，':', ')||L(j.jenis);
+const card=j=>`<div class="geser" data-id="${esc(j.id)}"><div class="balik" aria-hidden="true"><span>${j.status<4?L('Lanjut ke {0}',L(ST[j.status+1])):''}</span><span>${L('Uang masuk')}</span></div><div class="job s${j.status}"><button class="top" data-open="${esc(j.id)}"><strong>${esc(j.brand)}</strong><span>${esc([j.produk,L(j.platform)].filter(Boolean).join(L(' di ')))}</span></button><div class="in"><div class="line"><b>${esc(uang(j))}</b>${open(j)?pill(j):''}</div>
+${j.status<5?`<div class="prog" aria-hidden="true">${[0,1,2,3,4].map(i=>`<i class="${i<=j.status?'on':''}${baru===j.id&&i===j.status?' baru':''}"></i>`).join('')}</div>`:''}<p class="soft">${L(ST[j.status])}</p>
+<div class="quick">${j.status<4?`<button class="btn" data-next="${esc(j.id)}">${L('Lanjut ke {0}',L(ST[j.status+1]))}</button>`:''}${owe(j)&&j.status>2?`<button class="btn alt" data-bill="${esc(j.id)}">${L('Tagih')}</button>`:''}${waLink(j.wa)?`<a class="btn alt" target="_blank" rel="noopener" href="${waLink(j.wa)}">${L('WhatsApp')}</a>`:''}<button class="btn alt" data-open="${esc(j.id)}" data-pay>${L('Uang masuk')}</button></div></div></div></div>`;
+const kosong=(t,b='')=>`<div class="empty">${beri('santai')}<p>${t}</p>${b}</div>`;
+const addBtn=()=>`<button class="btn" data-act="new">${L('Tambah job')}</button>`;
+const dots=d=>{const n=jobs.filter(j=>j.deadline===d&&j.status!==5).length;return `<span class="dot">${'<svg><use href="#berry"/></svg>'.repeat(Math.min(3,n))}</span>`};
+
+const V={
+home(){
+ const due=jobs.filter(open).sort((a,b)=>a.deadline.localeCompare(b.deadline)),late=due.filter(j=>left(j.deadline)<0),near=due.filter(j=>left(j.deadline)<2&&left(j.deadline)>=0),m=bulan(iso().slice(0,7)),p=target?m/target:0;
+ const[mood,t,s]=!jobs.length?['semangat',L('Halo, aku Beri!'),L('Catat job pertamamu, nanti aku bantu ingat deadline-nya.')]:late.length?['panik',L('{0} job lewat deadline',late.length),L('Mulai dari {0} dulu, yuk.',esc(late[0].brand))]:near.length?['semangat',L('{0} deadline sudah dekat',near.length),L('{0} ditunggu {1}.',esc(near[0].brand),sisa(left(near[0].deadline)).toLowerCase())]:['santai',L('Semua aman'),L('Tidak ada deadline sampai besok.')];
+ return `<div class="talk"><button class="beri" data-act="poke" aria-label="${L('Sapa Beri')}">${beri(mood)}</button><div class="say" id="say" aria-live="polite"><h2>${t}</h2><p>${s}</p></div></div>
+ ${ios&&!alone&&!DEMO?`<div class="note"><b>${L('Pasang dulu di iPhone')}</b><br>${L('Di Safari, tap tombol Bagikan, lalu pilih “Tambah ke Layar Utama”. Mulai mencatat dari aplikasi yang sudah terpasang, karena catatan di Safari tersimpan terpisah.')}</div>`:''}
+ <div class="patch jam"><div><p>${L('Masuk bulan ini')}</p><p class="num" id="uang">${rp(m)}</p>${target?`<p>${m>=target?L('Target tercapai, toplesnya penuh!'):L('Kurang {0} lagi',rp(target-m))}</p><button class="link" data-act="goal">${L('Ubah target')}</button>`:`<p>${L('Pasang target supaya toplesnya terisi.')}</p><button class="link" data-act="goal">${L('Pasang target')}</button>`}</div><button class="toples" id="toples" data-act="shake" aria-label="${L('Goyang toples')}">${jar(p,isiLama)}</button></div>
+ ${jobs.length?`<div class="patch trio"><button data-tab="cuan">${L('Belum dibayar')}<b>${rp(sum(owe))}</b></button><button data-tab="cuan">${L('Nilai barter')}<b>${rp(sum(j=>j.status===5?0:j.nilai||0))}</b></button><button data-tab="jobs">${L('Job aktif')}<b>${jobs.filter(j=>j.status<4).length}</b></button></div>
+ ${jobs.some(j=>j.contoh)?`<div class="note">${L('Brand dan angka di sini masih data contoh.')}<br><button class="link" data-act="clearSample">${L('Hapus data contoh')}</button></div>`:''}
+ <section><div class="head"><h2>${L('7 hari ke depan')}</h2></div><div class="week">${[0,1,2,3,4,5,6].map(i=>{const s=plus(i),d=pd(s);return `<button data-day="${s}" class="${i?'':'now'}" aria-label="${tgl(s)}">${hr(d.getDay())}<b>${d.getDate()}</b>${dots(s)}</button>`}).join('')}</div></section>
+ <section><div class="head"><h2>${L('Kerjakan dulu')}</h2><button class="link" data-tab="jobs">${L('Semua job')}</button></div>${due.length?due.slice(0,4).map(row).join(''):`<p class="soft">${L('Belum ada deadline.')}</p>`}</section>`
+ :`<div class="empty">${addBtn()}<br><button class="link" data-act="sample">${L('Lihat dengan data contoh')}</button></div>`}`},
+jobs(){return `<h1>${L('Daftar job')}</h1><div class="find"><input id="q" type="search" aria-label="${L('Cari job')}" placeholder="${L('Cari brand atau produk')}" value="${esc(q)}"><select id="sort" aria-label="${L('Urutkan')}"><option value="deadline">${L('Deadline')}</option><option value="baru">${L('Terbaru')}</option><option value="az">A–Z</option></select></div>
+ <div class="steps">${['Semua',...ST].map((s,i)=>`<button class="chip" data-f="${i-1}" aria-pressed="${filter===i-1}">${L(s)} ${i?jobs.filter(j=>j.status===i-1).length:jobs.length}</button>`).join('')}</div><div id="list"></div>`},
+cal(){const y=cm.getFullYear(),m=cm.getMonth(),n=new Date(y,m+1,0).getDate(),r=jobs.filter(j=>j.deadline===cd&&j.status!==5);
+ return `<h1>${L('Kalender')}</h1><div class="patch" style="margin-top:14px"><div class="head" style="position:relative"><button class="ic" style="background:var(--milk)" data-mon="-1" aria-label="${L('Bulan sebelumnya')}"><svg class="i" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2>${lang==='zh'?`${y}年${m+1}月`:BP[lang].split(' ')[m]+' '+y}</h2><button class="ic" style="background:var(--milk)" data-mon="1" aria-label="${L('Bulan berikutnya')}"><svg class="i" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+ <div class="cal ${arah}" id="cal">${[1,2,3,4,5,6,0].map(i=>`<span>${hr(i)}</span>`).join('')}${'<span></span>'.repeat((cm.getDay()+6)%7)}${Array.from({length:n},(_,i)=>{const s=iso(new Date(y,m,i+1));return `<button data-date="${s}" class="${s===iso()?'now':''}" aria-pressed="${s===cd}" aria-label="${tgl(s)}">${i+1}${dots(s)}</button>`}).join('')}</div></div>
+ <section><h2>${tgl(cd)}</h2>${r.length?r.map(row).join(''):`<p class="soft" style="margin:4px 0 12px">${L('Tidak ada deadline di tanggal ini.')}</p>`}<button class="btn alt" style="margin-top:12px" data-act="newOn">${L('Tambah job di tanggal ini')}</button></section>`},
+cuan(){
+ const now=new Date,m=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);m.push([bl(d.getMonth()),bulan(iso(d).slice(0,7)),!i,iso(d).slice(0,7)])}
+ const mx=Math.max(1,...m.map(x=>x[1])),by={};jobs.forEach(j=>{const t=total(j);if(t)by[j.brand]=(by[j.brand]||0)+t});
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,8),all=sum(j=>total(j));
+ return `<h1>${L('Cuan')}</h1><p class="num" style="font-size:40px;color:var(--main);margin-top:12px">${rp(all)}</p><p class="soft">${L('Total uang masuk yang tercatat')}</p>
+ <div class="pair"><div>${L('Dari komisi')}<p class="num">${rp(sum(j=>total(j,'Komisi')))}</p></div><div>${L('Dari fee')}<p class="num">${rp(sum(j=>total(j,'Fee')))}</p></div><div>${L('Belum dibayar')}<p class="num">${rp(sum(owe))}</p></div><div>${L('Nilai barter')}<p class="num">${rp(sum(j=>j.status===5?0:j.nilai||0))}</p></div></div>
+ ${all?`<section class="patch"><h2 style="margin-bottom:6px">${L('6 bulan terakhir')}</h2><p class="soft" style="margin-bottom:4px">${L('Tap bulan untuk lihat rinciannya.')}</p>${m.map(([b,v,n,k])=>`<button class="bar ${n?'now':''}" data-bln="${k}" aria-expanded="${buka===k}">${b}<span><i style="width:${v/mx*100}%"></i></span><b>${rp(v)}</b></button>${buka===k?`<div class="rinci">${jobs.flatMap(j=>j.masuk.filter(p=>p.tgl.startsWith(k)).map(p=>[p.tgl,`<p><span>${esc(j.brand)}, ${L(p.tipe)}</span><b>${rp(p.jml)}</b></p>`])).sort((a,b)=>b[0].localeCompare(a[0])).map(x=>x[1]).join('')||L('Belum ada uang masuk di bulan ini.')}</div>`:''}`).join('')}</section>
+ <section class="patch"><h2 style="margin-bottom:6px">${L('Brand paling cuan')}</h2>${top.map(([b,v])=>`<div class="bar brand"><div>${esc(b)}</div><span><i style="width:${v/top[0][1]*100}%"></i></span><b>${rp(v)}</b></div>`).join('')}</section>`:kosong(L('Belum ada uang masuk. Buka salah satu job, lalu catat fee atau komisi yang sudah cair.'))}
+ ${jobs.some(owe)?`<section><h2>${L('Menunggu dibayar')}</h2>${jobs.filter(owe).map(j=>`<button class="row" data-bill="${esc(j.id)}"><span><strong>${esc(j.brand)}</strong><span class="soft">${L('Buat pesan tagihan')}</span></span><b>${rp(owe(j))}</b></button>`).join('')}</section>`:''}`},
+set(){return `<h1>${L('Atur')}</h1><section style="margin-top:16px"><label style="margin:0">${L('Bahasa')}</label><div class="themes langs">${LG.map(l=>`<button data-lang-set="${l[0]}" lang="${l[0]}" aria-pressed="${lang===l[0]}">${l[1]}</button>`).join('')}</div></section><section style="margin-top:20px"><label style="margin:0">${L('Warna aplikasi')}</label><div class="themes">${TM.map(t=>`<button data-tema-set="${t[0]}" aria-pressed="${tema===t[0]}"><i style="background:linear-gradient(135deg,${t[2]} 50%,${t[3]} 50%)"></i>${L(t[1])}</button>`).join('')}</div></section>
+ <section style="margin-top:20px"><label>${L('Nama panggilan')}<input id="nama" maxlength="24" autocomplete="off" value="${esc(me)}"></label><label>${L('Target uang masuk per bulan (Rp)')}<input id="target" inputmode="numeric" data-rp autocomplete="off" placeholder="0" value="${titik(target)}"></label><label style="margin:0">${L('Info pembayaran untuk tagihan')}<textarea id="rek" placeholder="${L('Misal: nama bank, nomor rekening, atas nama')}">${esc(rek)}</textarea></label></section>
+ <section><h2>${L('Cadangan data')}</h2><p class="soft">${L('Catatan hanya ada di HP ini. Kalau aplikasinya dihapus, catatannya ikut hilang. Simpan cadangan seminggu sekali ya.')}</p>
+ <div class="stack">${DEMO?'':`<button class="btn" data-act="backup">${L('Simpan cadangan')}</button><button class="btn alt" data-act="csv">${L('Ekspor ke Excel (CSV)')}</button>`}<button class="btn alt" data-act="copy">${L('Salin teks cadangan')}</button></div></section>
+ <section><h2>${L('Pulihkan cadangan')}</h2><p class="soft">${L('Job dari cadangan ditambahkan ke catatan yang ada. Job yang sama akan diperbarui.')}</p><div class="stack"><label style="margin:0">${L('Pilih file cadangan')}<input id="file" type="file" accept=".json,application/json,text/plain"></label><label style="margin:0">${L('Atau tempel teks cadangan')}<textarea id="paste"></textarea></label><button class="btn alt" data-act="restore">${L('Pulihkan dari teks')}</button></div></section>
+ <section><h2>${L('Hapus semua')}</h2><div class="stack"><button class="btn danger" data-act="wipe">${L('Hapus semua job')}</button></div></section>`}};
+
+const list=()=>{const s=q.toLowerCase(),r=jobs.filter(j=>(filter<0||j.status===filter)&&(!s||(j.brand+' '+j.produk+' '+j.platform).toLowerCase().includes(s)));
+ r.sort(sort==='az'?(a,b)=>a.brand.localeCompare(b.brand):sort==='baru'?(a,b)=>b.made-a.made:(a,b)=>(a.status>2)-(b.status>2)||(a.deadline||'9').localeCompare(b.deadline||'9'));
+ $('list').innerHTML=r.length?(get('pj_geser',0)?'':`<p class="soft" style="margin-top:6px">${L('Geser kartu ke kanan untuk lanjut status, ke kiri untuk catat uang masuk.')}</p>`)+r.map(card).join(''):jobs.length?kosong(L('Tidak ada job yang cocok dengan pencarian ini.'),`<button class="btn alt" data-act="reset">${L('Tampilkan semua')}</button>`):kosong(L('Belum ada kerja sama yang dicatat.'),addBtn())};
+const paint=()=>{const h=new Date().getHours();$('halo').textContent=L(h<4||h>18?'Selamat malam':h<11?'Selamat pagi':h<15?'Selamat siang':'Selamat sore')+(me?(lang==='zh'?'，':', ')+me:'');document.documentElement.dataset.tema=tema;document.querySelector('[name=theme-color]').content=TM.find(t=>t[0]===tema)?.[3]||'#ffd0dc'};
+const draw=()=>{armed=null;paint();$('view').innerHTML=V[tab]();if(tab==='jobs'){$('sort').value=sort;list()}if(tab==='home')hidup();
+ $('view').classList.remove('masuk');arah='';baru=null;
+ document.querySelectorAll('nav [data-tab]').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'))};
+// Uang dan toples bergerak dari nilai terakhir yang dilihat ke nilai sekarang.
+const hidup=()=>{if(document.querySelector('dialog[open]'))return;const m=bulan(iso().slice(0,7)),p=target?m/target:0,d=uangLama,el=$('uang'),naik=m>d;
+ if(d!==m&&!diam.matches){const t0=performance.now(),f=t=>{if(!el.isConnected)return;const x=Math.min(1,Math.max(0,(t-t0)/900)),e=1-(1-x)**3;el.textContent=rp(d+(m-d)*e);if(x<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+ $('isi').getBoundingClientRect();$('isi').style.transform=`translateY(${tinggi(p)}px)`;if(naik)$('toples').classList.add('shake');uangLama=m;isiLama=p};
+const maju=(id,x,y)=>{const j=jobs.find(k=>k.id===id);if(!j||j.status>3)return;const s=j.status;j.status++;baru=id;save();const top=scrollY;draw();scrollTo(0,top);
+ toast(`${j.brand}: ${L(ST[j.status])}`,()=>{j.status=s;save();const t=scrollY;draw();scrollTo(0,t)});if(j.status===4)pesta(x,y)};
+const go=t=>{tab=t;buka=null;draw();$('view').classList.add('masuk');scrollTo(0,0)};
+const ulang=(e,c)=>{e.classList.remove(c);e.getBoundingClientRect();e.classList.add(c)};
+const KATA=['Hihi, geli!','Satu konten hari ini juga sudah hebat.','Jangan lupa minum air ya.','Fee yang belum cair boleh ditagih, kok.','Link affiliate-nya sudah ditaruh di bio?','Aku temani sampai selesai!'];let kata=0;
+
+const detail=(id,pay)=>{const j=jobs.find(x=>x.id===id),D=$('detail');if(!j)return;armed=null;
+ const link=s=>s?`<a href="${esc(url(s))}" target="_blank" rel="noopener">${esc(s)}</a>`:'';
+ const rows=[[L('Produk'),esc(j.produk)],[L('Platform'),esc(L(j.platform))],[L('Jenis'),esc(L(j.jenis))],[L('Deadline'),j.deadline?tgl(j.deadline)+(open(j)?` (${sisa(left(j.deadline)).toLowerCase()})`:''):''],[L('Fee'),j.fee?rp(j.fee):''],[L('Komisi'),j.persen?esc(j.persen)+'%':''],[L('Nilai barter'),j.nilai?rp(j.nilai):''],[L('Yang dibuat'),esc(j.brief)],[L('PIC'),esc(j.pic)+(waLink(j.wa)?` <a href="${waLink(j.wa)}" target="_blank" rel="noopener">${esc(j.wa)}</a>`:esc(j.wa?' '+j.wa:''))],[L('Link affiliate'),link(j.link)+(j.link?`<br><button class="link" data-act="copyLink">${L('Salin link')}</button>`:'')],[L('Link konten'),link(j.post)],[L('Catatan'),esc(j.catatan)]].filter(r=>r[1]);
+ D.dataset.id=id;
+ D.innerHTML=`<div class="bar-top"><h2>${esc(j.brand)}</h2><button class="link" data-act="closeDetail">${L('Tutup')}</button></div><div class="body"><div class="steps">${ST.map((s,i)=>`<button class="chip" data-st="${i}" aria-pressed="${j.status===i}">${L(s)}</button>`).join('')}</div>
+ ${j.nilai||/Barter/.test(j.jenis)?`<label class="check"><input type="checkbox" id="terima"${j.terima?' checked':''}>${L('Produk barter sudah diterima')}</label>`:''}
+ <dl>${rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>
+ <div class="patch pay" id="payBox"><h2>${L('Uang masuk')}</h2>${j.masuk.length?`<ul>${[...j.masuk].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(p=>`<li><span>${L(p.tipe)}, ${tgl(p.tgl)}</span><span><b>${rp(p.jml)}</b><button class="x" data-delpay="${esc(p.id)}">${L('Hapus')}</button></span></li>`).join('')}</ul>`:`<p class="soft" style="margin:4px 0 12px">${L('Belum ada. Catat setiap kali fee atau komisi cair.')}</p>`}
+ ${owe(j)?`<div class="line" style="margin-bottom:12px;position:relative"><span>${L('Sisa fee {0}',`<b>${rp(owe(j))}</b>`)}</span><button class="link" data-bill="${esc(id)}">${L('Buat tagihan')}</button></div>`:''}
+ <div class="two"><label>${L('Jenis')}<select id="pTipe"><option value="Komisi">${L('Komisi')}<option value="Fee"${owe(j)?' selected':''}>${L('Fee')}</select></label><label>${L('Tanggal cair')}<input id="pTgl" type="date" value="${iso()}"></label></div><label>${L('Jumlah (Rp)')}<input id="pJml" inputmode="numeric" data-rp autocomplete="off" placeholder="0" value="${titik(owe(j))}"></label><button class="btn" style="width:100%;position:relative" data-act="pay">${L('Catat uang masuk')}</button></div>
+ <div class="acts"><button class="btn alt" data-act="edit">${L('Edit job')}</button><button class="btn danger" data-act="del">${L('Hapus job')}</button></div></div>`;
+ if(!D.open)D.showModal();if(pay)$('payBox').scrollIntoView({block:'center'})};
+const bill=(id,bh=lang)=>{const j=jobs.find(x=>x.id===id),B=$('bill');if(!j)return;
+ const app=lang;lang=bh;
+ const t=L('Halo {0},',j.pic||L('Kak'))+(me?L(' ini {0}.',me):'')+L(' Aku mau konfirmasi pembayaran kerja sama {0}.',j.brand+(j.produk?` (${j.produk})`:''))+`\n\n${j.brief?L('Pekerjaan: {0}',j.brief)+'\n':''}${L('Sisa fee: {0}',rp(owe(j)))}\n${rek?`\n${L('Pembayaran ke:')}\n${rek}\n`:''}\n${L('Terima kasih ya, senang bisa kerja sama!')}`;
+ lang=app;
+ B.dataset.wa=j.wa||'';B.innerHTML=`<div class="bar-top"><h2>${L('Tagihan {0}',esc(j.brand))}</h2><button class="link" data-act="closeBill">${L('Tutup')}</button></div><div class="body"><p class="soft">${L('Bahasa pesan')}</p><div class="steps">${LG.map(l=>`<button class="chip" data-bill="${esc(id)}" data-bh="${l[0]}" aria-pressed="${bh===l[0]}">${l[1]}</button>`).join('')}</div><label>${L('Pesan')}<textarea id="bText" style="min-height:250px">${esc(t)}</textarea></label>${rek?'':`<p class="soft">${L('Isi info pembayaran di menu Atur supaya otomatis masuk ke pesan ini.')}</p>`}<div class="stack">${waLink(j.wa)?`<a class="btn" id="bWa" target="_blank" rel="noopener" href="${esc(waLink(j.wa,t))}">${L('Buka di WhatsApp')}</a>`:''}<button class="btn alt" data-act="copyBill">${L('Salin pesan')}</button></div></div>`;
+ if(!B.open)B.showModal()};
+
+const F=$('f');$('status').innerHTML=ST.map((s,i)=>`<option value="${i}">${s}</option>`).join('');
+const read=()=>Object.fromEntries(FIELDS.map(k=>[k,F.elements[k].value]));
+const form=(id,d)=>{edit=id;const j=jobs.find(x=>x.id===id);F.reset();const src=d||j;
+ if(src)FIELDS.forEach(k=>{if(d&&!(k in d))return;F.elements[k].value=!d&&(k==='fee'||k==='nilai')?titik(j[k]):src[k]??''});
+ $('fTitle').textContent=L(j?'Edit job':'Job baru');if($('detail').open)$('detail').close();$('form').showModal();$('form').scrollTop=0};
+F.addEventListener('input',()=>put('pj_draft',{edit,d:read()}));
+F.addEventListener('submit',e=>{e.preventDefault();const d=read();d.brand=d.brand.trim();if(!d.brand){toast(L('Isi nama brand dulu ya'));F.elements.brand.focus();return}
+ d.fee=angka(d.fee);d.nilai=angka(d.nilai);d.status=+d.status;d.persen=d.persen.replace(/[^\d.,]/g,'');d.link=d.link.trim();d.post=d.post.trim();
+ const j=jobs.find(x=>x.id===edit);if(j){Object.assign(j,d);delete j.contoh}else jobs.push({id:uid(),made:Date.now(),masuk:[],...d});
+ drop('pj_draft');$('form').close();toast(L('Job tersimpan'));save();draw()});
+$('form').addEventListener('cancel',()=>drop('pj_draft'));
+
+const dump=()=>JSON.stringify({app:'pita-job',versi:2,nama:me,target,rek,jobs},null,1);
+const share=async(name,text,type)=>{const f=new File([text],name,{type});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)};
+const restore=t=>{try{const o=JSON.parse(t);if(!Array.isArray(o.jobs))throw 0;
+ const ok=/^\d{4}-\d\d-\d\d$/,s=v=>typeof v==='string'||typeof v==='number'?String(v):'';let n=0;
+ o.jobs.forEach(r=>{if(!r||!s(r.brand))return;const j={id:s(r.id)||uid(),made:+r.made||Date.now()};FIELDS.forEach(k=>j[k]=s(r[k]));
+  j.fee=Math.max(0,+r.fee||0);j.nilai=Math.max(0,+r.nilai||0);j.terima=!!r.terima;j.status=ST[r.status]?+r.status:0;if(!ok.test(j.deadline))j.deadline='';if(r.contoh)j.contoh=true;
+  j.masuk=(Array.isArray(r.masuk)?r.masuk:[]).filter(p=>p&&ok.test(p.tgl)&&+p.jml>0).map(p=>({id:s(p.id)||uid(),tipe:p.tipe==='Fee'?'Fee':'Komisi',jml:+p.jml,tgl:p.tgl}));
+  const i=jobs.findIndex(x=>x.id===j.id);i<0?jobs.push(j):jobs[i]=j;n++});
+ if(!me&&o.nama)put('pj_nama',me=s(o.nama).slice(0,24));if(!target&&+o.target>0)put('pj_target',target=+o.target);if(!rek&&o.rek)put('pj_rek',rek=s(o.rek));
+ save();go('home');toast(L('{0} job dipulihkan',n))}catch{toast(L('Cadangan tidak terbaca. Pastikan file atau teksnya lengkap.'))}};
+const twice=(b,fn)=>{if(armed===b){armed=null;fn()}else{armed=b;const t=b.textContent;b.textContent=L('Tap lagi untuk hapus');setTimeout(()=>{if(armed===b)armed=null;b.textContent=t},3000)}};
+const copy=(t,m)=>{try{navigator.clipboard.writeText(t).then(()=>toast(m),()=>toast(L('Tidak bisa menyalin di sini')))}catch{toast(L('Tidak bisa menyalin di sini'))}};
+
+const A={
+new:()=>form(null),newOn:()=>form(null,{deadline:cd}),edit:()=>form($('detail').dataset.id),closeDetail:()=>$('detail').close(),closeBill:()=>$('bill').close(),cancelForm(){drop('pj_draft');$('form').close()},
+poke(b){b.innerHTML=beri('santai');ulang(b,'hop');$('say').innerHTML=`<p>${L(KATA[kata++%KATA.length])}</p>`;ulang($('say'),'pop')},
+shake:b=>ulang(b,'shake'),undo(){const f=batal;batal=null;try{$('toast').hidePopover()}catch{}f?.()},
+goal(){go('set');$('target').focus()},
+sample(){jobs=sample();save();draw()},clearSample(){jobs=jobs.filter(j=>!j.contoh);save();draw();toast(L('Data contoh dihapus'))},
+reset(){q='';filter=-1;draw()},copyLink:()=>copy(cur().link,L('Link disalin')),copyBill:()=>copy($('bText').value,L('Pesan disalin')),
+pay(){const j=cur(),n=angka($('pJml').value);if(!n){toast(L('Isi jumlahnya dulu'));$('pJml').focus();return}
+ j.masuk.push({id:uid(),tipe:$('pTipe').value,jml:n,tgl:$('pTgl').value||iso()});toast(L('Uang masuk tercatat'));save();draw();detail(j.id,1);pesta()},
+del:b=>twice(b,()=>{const id=$('detail').dataset.id;jobs=jobs.filter(j=>j.id!==id);$('detail').close();toast(L('Job dihapus'));save();draw()}),
+wipe:b=>twice(b,()=>{jobs=[];save();go('home');toast(L('Semua job dihapus'))}),
+backup:()=>share(`pita-job-${iso()}.json`,dump(),'application/json'),copy:()=>copy(dump(),L('Teks cadangan disalin')),restore:()=>restore($('paste').value),
+csv(){const c=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+ const h=['Brand','Produk','Platform','Jenis','Status','Deadline','Fee','Komisi %','Fee masuk','Komisi masuk','Nilai barter','PIC','WhatsApp','Catatan'];
+ share(`pita-job-${iso()}.csv`,'\ufeff'+[h.map(k=>L(k)),...jobs.map(j=>[j.brand,j.produk,L(j.platform),L(j.jenis),L(ST[j.status]),j.deadline,j.fee,j.persen,total(j,'Fee'),total(j,'Komisi'),j.nilai||0,j.pic,j.wa,j.catatan])].map(r=>r.map(c).join(';')).join('\r\n'),'text/csv')}};
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){if(e.target===$('detail')||e.target===$('bill'))e.target.close();return}const d=b.dataset;
+ if(d.act)A[d.act](b);else if(d.tab)go(d.tab);else if(d.open)detail(d.open,'pay' in d);else if(d.bill)bill(d.bill,d.bh);
+ else if(d.next){const k=b.getBoundingClientRect();maju(d.next,k.x+k.width/2,k.y)}
+ else if(d.bln){buka=buka===d.bln?null:d.bln;const y=scrollY;draw();scrollTo(0,y)}
+ else if(d.day){cd=d.day;const x=pd(cd);cm=new Date(x.getFullYear(),x.getMonth(),1);go('cal')}
+ else if(d.date){cd=d.date;draw()}
+ else if(d.mon){arah=+d.mon>0?'maju':'mundur';cm=new Date(cm.getFullYear(),cm.getMonth()+ +d.mon,1);draw()}
+ else if(d.langSet){put('pj_lang',lang=d.langSet);statis();draw()}
+ else if(d.temaSet){put('pj_tema',tema=d.temaSet);paint();document.querySelectorAll('[data-tema-set]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
+ else if(d.f){filter=+d.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));list()}
+ else if(d.st){const j=cur();j.status=+d.st;$('detail').querySelectorAll('[data-st]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(L('Status: {0}',L(ST[j.status])));save();draw();if(j.status===4){const k=b.getBoundingClientRect();pesta(k.x+k.width/2,k.y+20)}}
+ else if(d.delpay)twice(b,()=>{const j=cur();j.masuk=j.masuk.filter(p=>p.id!==d.delpay);save();draw();detail(j.id,1)})});
+document.addEventListener('input',e=>{const t=e.target;
+ if('rp' in t.dataset)t.value=titik(angka(t.value));
+ if(t.id==='q'){q=t.value;list()}if(t.id==='nama'){put('pj_nama',me=t.value.trim());paint()}if(t.id==='target')put('pj_target',target=angka(t.value));if(t.id==='rek')put('pj_rek',rek=t.value.trim());
+ if(t.id==='bText'&&$('bWa'))$('bWa').href=waLink($('bill').dataset.wa,t.value)},true);
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='sort'){sort=t.value;list()}if(t.id==='terima'){cur().terima=t.checked;save()}if(t.id==='file'&&t.files[0])t.files[0].text().then(restore)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&tab==='home')draw()});
+
+$('detail').addEventListener('close',()=>{if(tab==='home')draw()});
+// Geser kartu, geser bulan, dan tarik panel ke bawah.
+let G=null,barusan=0;
+document.addEventListener('pointerdown',e=>{if(e.button||!e.isPrimary)return;const t=e.target,k=t.closest('.geser'),c=t.closest('#cal'),s=t.closest('#detail .bar-top,#bill .bar-top');
+ G=s&&!t.closest('button')?{m:'panel',el:s.parentElement}:k?{m:'kartu',el:k}:c?{m:'bulan',el:c}:null;if(G){G.x=e.clientX;G.y=e.clientY;G.d=0;G.on=false}});
+document.addEventListener('pointermove',e=>{if(!G)return;const x=e.clientX-G.x,y=e.clientY-G.y;
+ if(!G.on){if(Math.hypot(x,y)<9)return;if(G.m!=='panel'&&Math.abs(y)>Math.abs(x)){G=null;return}G.on=true;G.el.classList.add('drag');try{G.el.setPointerCapture(e.pointerId)}catch{}}
+ if(G.m==='panel'){G.d=Math.max(0,y);G.el.style.transform=`translateY(${G.d}px)`}
+ else if(G.m==='bulan'){G.d=x;G.el.style.transform=`translateX(${x*.4}px)`}
+ else{const j=jobs.find(k=>k.id===G.el.dataset.id);G.d=Math.max(-130,Math.min(j.status<4?130:0,x));G.el.lastElementChild.style.transform=`translateX(${G.d}px)`;G.el.firstElementChild.className='balik '+(G.d>0?'kanan':'kiri')+(Math.abs(G.d)>85?' siap':'')}});
+const lepas=(e,ok)=>{const g=G;G=null;if(!g?.on)return;barusan=Date.now();g.el.classList.remove('drag');
+ if(g.m==='panel'){if(ok&&g.d>110){g.el.style.transform='';g.el.close()}else{g.el.animate?.([{transform:`translateY(${g.d}px)`},{transform:'none'}],{duration:200,easing:'ease-out'});g.el.style.transform=''}}
+ else if(g.m==='bulan'){g.el.style.transform='';if(ok&&Math.abs(g.d)>55){const n=g.d<0?1:-1;arah=n>0?'maju':'mundur';cm=new Date(cm.getFullYear(),cm.getMonth()+n,1);draw()}}
+ else{g.el.lastElementChild.style.transform='';if(ok&&Math.abs(g.d)>85){put('pj_geser',1);g.d>0?maju(g.el.dataset.id,e.clientX,e.clientY):detail(g.el.dataset.id,1)}}};
+document.addEventListener('pointerup',e=>lepas(e,true));document.addEventListener('pointercancel',e=>lepas(e,false));
+document.addEventListener('click',e=>{if(Date.now()-barusan<80){e.preventDefault();e.stopPropagation()}},true);
+
+// Teks tetap (menu dan formulir) diterjemahkan dari teks asalnya.
+const asal=[];document.querySelectorAll('nav,dialog,header button').forEach(r=>{const w=document.createTreeWalker(r,4);let n;
+ while(n=w.nextNode()){const x=n,k=x.data.trim();if(KAMUS[k]){const o=x.parentElement;if(o.tagName==='OPTION'&&!o.hasAttribute('value'))o.value=k;asal.push(()=>x.data=L(k))}}
+ [r,...r.querySelectorAll('[aria-label],[placeholder]')].forEach(x=>['aria-label','placeholder'].forEach(t=>{const k=x.getAttribute(t);if(KAMUS[k])asal.push(()=>x.setAttribute(t,L(k)))}))});
+const statis=()=>{document.documentElement.lang=lang==='zh'?'zh-CN':lang;asal.forEach(f=>f())};
+statis();
+draw();
+const dr=get('pj_draft',null);if(dr?.d)form(dr.edit,dr.d);
+if(!DEMO){navigator.storage?.persist?.().catch(()=>{});if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+}
+</script>
+</body>
+</html>
